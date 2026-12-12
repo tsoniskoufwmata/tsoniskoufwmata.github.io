@@ -246,6 +246,39 @@ section.block{padding:56px 0}
 .site-photo p{color:var(--muted);font-size:15.5px;margin:8px 0 0;flex:1}
 .sites-gallery.photo-cover .site-photo img{object-fit:cover;padding:0}
 
+/* ===== Τιμοκατάλογος ===== */
+.price-jump{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.price-jump button{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:11px 17px;min-height:48px;cursor:pointer;font:inherit;font-weight:700;font-size:15.5px;color:var(--navy)}
+.price-jump button:hover{border-color:var(--accent);color:var(--accent-dark)}
+.price-cat{background:var(--white);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);overflow:hidden;margin:0 0 30px;scroll-margin-top:110px}
+.price-cat-head{background:var(--navy);padding:24px 28px}
+.price-cat-head h3{color:#fff;font-size:clamp(21px,3vw,26px);font-weight:900}
+.price-cat-head p{color:#c9d8e4;margin:7px 0 0;font-size:16px}
+.price-table{width:100%;border-collapse:collapse}
+.price-table th{background:#eaf0f5;color:var(--navy-dark);text-align:left;font-size:14.5px;font-weight:900;padding:14px 20px;border-bottom:1px solid var(--line)}
+.price-table td{padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
+.price-table tbody tr:last-child td{border-bottom:0}
+.price-table .service{font-weight:900;color:var(--navy-dark);width:32%}
+.price-table .includes{color:var(--muted)}
+.price-table .price{width:24%;font-weight:900;color:var(--navy-dark);white-space:nowrap}
+.price-table .price small{display:block;font-weight:700;color:var(--muted);font-size:14px;margin-top:2px}
+.price-table .price.tbd{font-weight:700;color:var(--muted);white-space:normal;font-size:15.5px}
+.price-note{background:#fdf3e9;border:1px solid #f3ddc4;border-radius:6px;padding:22px 26px;color:#6d4a22;font-size:16.5px;margin:6px 0 0}
+.price-note b{color:#8a5410}
+@media (max-width:700px){
+  .price-cat-head{padding:21px 20px}
+  .price-table thead{display:none}
+  .price-table,.price-table tbody,.price-table tr,.price-table td{display:block;width:100%}
+  .price-table tr{padding:17px 20px;border-bottom:1px solid var(--line)}
+  .price-table tbody tr:last-child{border-bottom:0}
+  .price-table td{border-bottom:0;padding:0}
+  .price-table .service{width:auto;font-size:17px}
+  .price-table .includes{margin-top:5px;font-size:15.5px}
+  .price-table .price{width:auto;margin-top:11px;font-size:18px;white-space:normal}
+  .price-table .price.tbd{font-size:15.5px}
+  .price-jump button{flex:1 1 calc(50% - 5px)}
+}
+
 /* ===== Contact ===== */
 .contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
 .viber-card{background:var(--white);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);padding:36px 32px;text-align:center}
@@ -291,7 +324,12 @@ section.block{padding:56px 0}
 .footer-contact svg{width:18px;height:18px;color:#f5a55c;margin-top:4px}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding:20px;font-size:14.5px;text-align:center;color:#8fa9bd}
 
+@media (max-width:1180px){
+  .main-nav button{padding:12px 9px;font-size:15.5px}
+  .header-cta{padding:12px 17px}
+}
 @media (max-width:1020px){
+  .header-cta{display:none}
   .services{grid-template-columns:1fr 1fr}
   .sites-gallery{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
@@ -352,6 +390,7 @@ section.block{padding:56px 0}
         <li><button type="button" data-goto="sites">Σίτες</button></li>
         <li><button type="button" data-goto="rola">Ρολά</button></li>
         <li><button type="button" data-goto="episkeves">Επισκευές</button></li>
+        <li><button type="button" data-goto="timokatalogos">Τιμοκατάλογος</button></li>
         <li><button type="button" data-goto="epikoinonia">Επικοινωνία</button></li>
       </ul>
     </nav>
@@ -644,6 +683,117 @@ section.block{padding:56px 0}
   <section class="cta-banner"><div class="wrap cta-in"><div><h2>Ζήτα προσφορά</h2><p>Αυτοψία και τιμή κατόπιν συνεννόησης.</p></div><div class="actions"><a class="btn btn-viber" href="viber://chat?number=%2B306948307475&draft=%CE%93%CE%B5%CE%B9%CE%B1%20%CF%83%CE%B1%CF%82%2C%20%CE%B5%CE%BD%CE%B4%CE%B9%CE%B1%CF%86%CE%AD%CF%81%CE%BF%CE%BC%CE%B1%CE%B9%20%CE%B3%CE%B9%CE%B1%20%CF%80%CF%81%CE%BF%CF%83%CF%86%CE%BF%CF%81%CE%AC%3A%20%CE%95%CF%80%CE%B9%CF%83%CE%BA%CE%B5%CF%85%CE%AE%20%2F%20%CF%81%CF%8D%CE%B8%CE%BC%CE%B9%CF%83%CE%B7%20%CE%BA%CE%BF%CF%85%CF%86%CF%8E%CE%BC%CE%B1%CF%84%CE%BF%CF%82.&text=%CE%93%CE%B5%CE%B9%CE%B1%20%CF%83%CE%B1%CF%82%2C%20%CE%B5%CE%BD%CE%B4%CE%B9%CE%B1%CF%86%CE%AD%CF%81%CE%BF%CE%BC%CE%B1%CE%B9%20%CE%B3%CE%B9%CE%B1%20%CF%80%CF%81%CE%BF%CF%83%CF%86%CE%BF%CF%81%CE%AC%3A%20%CE%95%CF%80%CE%B9%CF%83%CE%BA%CE%B5%CF%85%CE%AE%20%2F%20%CF%81%CF%8D%CE%B8%CE%BC%CE%B9%CF%83%CE%B7%20%CE%BA%CE%BF%CF%85%CF%86%CF%8E%CE%BC%CE%B1%CF%84%CE%BF%CF%82.">Viber μήνυμα</a></div></div></section>
 </div>
 
+<!-- ================= ΤΙΜΟΚΑΤΑΛΟΓΟΣ ================= -->
+<div class="panel" id="panel-timokatalogos">
+  <div class="page-head"><div class="wrap">
+    <div class="breadcrumb"><button type="button" data-goto="arxiki">Αρχική</button> / Τιμοκατάλογος</div>
+    <h2>Τιμοκατάλογος</h2>
+    <p>Ο επίσημος τιμοκατάλογος της εταιρείας για σίτες, επισκευές, ρολά και κουφώματα. Όπου δεν αναφέρεται σταθερή τιμή, η τιμή δίνεται κατόπιν αυτοψίας / συνεννόησης.</p>
+  </div></div>
+  <section class="block"><div class="wrap">
+    <nav class="price-jump" aria-label="Κατηγορίες τιμοκαταλόγου">
+      <button type="button" data-price-jump="price-sites">Σίτες</button>
+      <button type="button" data-price-jump="price-syromena">Συρόμενα</button>
+      <button type="button" data-price-jump="price-anoigomena">Ανοιγόμενα</button>
+      <button type="button" data-price-jump="price-rola">Ρολά &amp; παντζούρια</button>
+      <button type="button" data-price-jump="price-koufomata">Κουφώματα</button>
+      <button type="button" data-price-jump="price-prosthetes">Πρόσθετες εργασίες</button>
+    </nav>
+    <article class="price-cat" id="price-sites">
+      <div class="price-cat-head"><h3>Σίτες</h3><p>Νέες σίτες, αλλαγή πανιού και επισκευές για παράθυρα και πόρτες.</p></div>
+      <table class="price-table">
+        <thead><tr><th scope="col">Υπηρεσία</th><th scope="col">Τι περιλαμβάνει</th><th scope="col">Τιμή</th></tr></thead>
+        <tbody>
+            <tr><td class="service">Σίτα πλισέ οριζόντια</td><td class="includes">Πλισέ σίτα με οριζόντια κίνηση, με μέτρηση και τοποθέτηση στο άνοιγμα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Σίτα πλισέ κάθετη</td><td class="includes">Πλισέ σίτα με κάθετη κίνηση, με μέτρηση και τοποθέτηση στο άνοιγμα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Σίτα πλισέ πόρτας</td><td class="includes">Πλισέ σίτα για μπαλκονόπορτα, που μαζεύει στο πλάι και αφήνει το άνοιγμα ελεύθερο.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Σίτα σταθερή</td><td class="includes">Σταθερή σίτα παραθύρου με πλαίσιο, μόνιμα τοποθετημένη στο άνοιγμα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Σίτα συρόμενη</td><td class="includes">Συρόμενη σίτα σε οδηγό, δίπλα στο συρόμενο κούφωμα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Σίτα ανοιγόμενη πόρτας</td><td class="includes">Ανοιγόμενη σίτα πόρτας με μεντεσέδες και πλαίσιο, για καθημερινή χρήση.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Σίτα ρολό παραθύρου</td><td class="includes">Σίτα ρολό που τυλίγεται στο πάνω κουτί και κατεβαίνει όταν τη χρειάζεσαι.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Σίτα ρολό πόρτας</td><td class="includes">Σίτα ρολό για πόρτα, με μέτρηση και τοποθέτηση στο άνοιγμα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Αλλαγή πανιού σίτας</td><td class="includes">Αντικατάσταση σχισμένου ή φθαρμένου πανιού σε υπάρχουσα σίτα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Αλλαγή κορδονιού σίτας</td><td class="includes">Αλλαγή κορδονιού και ρύθμιση, ώστε η σίτα να ανοίγει και να κλείνει ομαλά.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Επισκευή σίτας</td><td class="includes">Έλεγχος και επισκευή σίτας που δεν ανοίγει ή δεν κλείνει σωστά.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+        </tbody>
+      </table>
+    </article>
+    <article class="price-cat" id="price-syromena">
+      <div class="price-cat-head"><h3>Επισκευή &amp; ρύθμιση συρόμενων</h3><p>Ράουλα, κλειδαριές και ρύθμιση για συρόμενα φύλλα που δεν κυλούν σωστά.</p></div>
+      <table class="price-table">
+        <thead><tr><th scope="col">Υπηρεσία</th><th scope="col">Τι περιλαμβάνει</th><th scope="col">Τιμή</th></tr></thead>
+        <tbody>
+            <tr><td class="service">Αλλαγή διπλών ράουλων σειρά 700</td><td class="includes">Αλλαγή διπλών ράουλων στο συρόμενο φύλλο και ρύθμιση της κύλισης.</td><td class="price">50€ <small>+ΦΠΑ / φύλλο</small></td></tr>
+            <tr><td class="service">Αλλαγή μονών ράουλων</td><td class="includes">Αλλαγή μονών ράουλων στο συρόμενο φύλλο και ρύθμιση της κύλισης.</td><td class="price">35€ <small>+ΦΠΑ / φύλλο</small></td></tr>
+            <tr><td class="service">Τοποθέτηση inox σε συρόμενο φύλλο</td><td class="includes">Τοποθέτηση inox σε συρόμενο φύλλο, ανά τεμάχιο.</td><td class="price">30€ <small>ανά τεμάχιο</small></td></tr>
+            <tr><td class="service">Αλλαγή κλειδαριάς συρόμενου</td><td class="includes">Αλλαγή κλειδαριάς σε συρόμενο κούφωμα.</td><td class="price">30€ <small>+ΦΠΑ</small></td></tr>
+            <tr><td class="service">Αλλαγή κλικ-κλοκ (χερούλι)</td><td class="includes">Αλλαγή μηχανισμού κλικ-κλοκ / χερουλιού συρόμενου.</td><td class="price">40€ <small>+ΦΠΑ</small></td></tr>
+            <tr><td class="service">Ρύθμιση συρόμενου φύλλου</td><td class="includes">Ρύθμιση του φύλλου για ομαλή κύλιση και σωστό κλείσιμο.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+        </tbody>
+      </table>
+    </article>
+    <article class="price-cat" id="price-anoigomena">
+      <div class="price-cat-head"><h3>Επισκευή &amp; ρύθμιση ανοιγόμενων</h3><p>Ρύθμιση φύλλων, μηχανισμοί και στεγανοποίηση σε ανοιγόμενα κουφώματα.</p></div>
+      <table class="price-table">
+        <thead><tr><th scope="col">Υπηρεσία</th><th scope="col">Τι περιλαμβάνει</th><th scope="col">Τιμή</th></tr></thead>
+        <tbody>
+            <tr><td class="service">Ρύθμιση ανοιγόμενων</td><td class="includes">Ρύθμιση του φύλλου και του μηχανισμού, ώστε να κλείνει σωστά.</td><td class="price">από 20€</td></tr>
+            <tr><td class="service">Αλλαγή βουρτσάκια σε παλιά παράθυρα — εξωτερικά</td><td class="includes">Αλλαγή βουρτσάκια περιμετρικά σε παλιό παράθυρο, εξωτερικά.</td><td class="price">50€ <small>+ΦΠΑ / κούφωμα</small></td></tr>
+            <tr><td class="service">Αλλαγή βουρτσάκια σε επάλληλα</td><td class="includes">Αλλαγή βουρτσάκια περιμετρικά σε επάλληλο κούφωμα.</td><td class="price">60€ <small>+ΦΠΑ</small></td></tr>
+            <tr><td class="service">Αλλαγή μηχανισμού ανάκλισης</td><td class="includes">Αλλαγή μηχανισμού ανάκλισης σε παράθυρο ή μπαλκονόπορτα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Αλλαγή κλειδαριάς ανοιγόμενου</td><td class="includes">Αλλαγή κλειδαριάς σε ανοιγόμενο κούφωμα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Αλλαγή λαβής</td><td class="includes">Αλλαγή λαβής σε παράθυρο ή μπαλκονόπορτα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Αλλαγή μεντεσέδων</td><td class="includes">Αλλαγή μεντεσέδων και ρύθμιση του φύλλου.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Αλλαγή λάστιχων στεγανοποίησης</td><td class="includes">Αλλαγή φθαρμένων λάστιχων για καλύτερη στεγανοποίηση.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+        </tbody>
+      </table>
+    </article>
+    <article class="price-cat" id="price-rola">
+      <div class="price-cat-head"><h3>Ρολά &amp; παντζούρια</h3><p>Ιμάντες, ψάθες και επισκευές ρολών και παντζουριών.</p></div>
+      <table class="price-table">
+        <thead><tr><th scope="col">Υπηρεσία</th><th scope="col">Τι περιλαμβάνει</th><th scope="col">Τιμή</th></tr></thead>
+        <tbody>
+            <tr><td class="service">Αλλαγή ιμάντα</td><td class="includes">Αλλαγή ιμάντα παντζουριού.</td><td class="price">30€</td></tr>
+            <tr><td class="service">Σκισμένο σχοινί / επισκευή παντζουριού</td><td class="includes">Επισκευή παντζουριού με σκισμένο σχοινί.</td><td class="price">από 30€</td></tr>
+            <tr><td class="service">Αλλαγή ψάθας αλουμινίου</td><td class="includes">Αλλαγή ψάθας αλουμινίου σε ρολό / παντζούρι.</td><td class="price">190€ <small>+ΦΠΑ</small></td></tr>
+            <tr><td class="service">Αλλαγή πλαστικής ψάθας</td><td class="includes">Αλλαγή πλαστικής ψάθας σε ρολό / παντζούρι.</td><td class="price">150€ <small>+ΦΠΑ</small></td></tr>
+            <tr><td class="service">Επιδιόρθωση ρολού</td><td class="includes">Διάγνωση και επισκευή ρολού που δεν ανεβαίνει ή δεν κατεβαίνει σωστά.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Τοποθέτηση μοτέρ ρολού</td><td class="includes">Τοποθέτηση μοτέρ σε υπάρχον ρολό, για λειτουργία με διακόπτη ή τηλεχειριστήριο.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Συντήρηση παντζουριών</td><td class="includes">Έλεγχος και ρύθμιση παντζουριών.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+        </tbody>
+      </table>
+    </article>
+    <article class="price-cat" id="price-koufomata">
+      <div class="price-cat-head"><h3>Κουφώματα αλουμινίου &amp; PVC</h3><p>Τοποθέτηση και αλλαγή κουφωμάτων, με μέτρηση στον χώρο σου.</p></div>
+      <table class="price-table">
+        <thead><tr><th scope="col">Υπηρεσία</th><th scope="col">Τι περιλαμβάνει</th><th scope="col">Τιμή</th></tr></thead>
+        <tbody>
+            <tr><td class="service">Μονόφυλλο ανοιγόμενο κούφωμα</td><td class="includes">Μέτρηση, κατασκευή και τοποθέτηση μονόφυλλου ανοιγόμενου κουφώματος.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Δίφυλλο ανοιγόμενο κούφωμα</td><td class="includes">Μέτρηση, κατασκευή και τοποθέτηση δίφυλλου ανοιγόμενου κουφώματος.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Συρόμενο κούφωμα</td><td class="includes">Μέτρηση, κατασκευή και τοποθέτηση συρόμενου κουφώματος.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Ανοιγόμενο – ανακλινόμενο κούφωμα</td><td class="includes">Μέτρηση, κατασκευή και τοποθέτηση κουφώματος με ανάκλιση για ασφαλή αερισμό.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Μπαλκονόπορτα</td><td class="includes">Μέτρηση, κατασκευή και τοποθέτηση μπαλκονόπορτας αλουμινίου ή PVC.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Σταθερό κούφωμα</td><td class="includes">Μέτρηση, κατασκευή και τοποθέτηση σταθερού κουφώματος.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Αλλαγή παλιών κουφωμάτων</td><td class="includes">Αντικατάσταση φθαρμένων κουφωμάτων με νέα αλουμινίου ή PVC.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+        </tbody>
+      </table>
+    </article>
+    <article class="price-cat" id="price-prosthetes">
+      <div class="price-cat-head"><h3>Πρόσθετες εργασίες</h3><p>Έλεγχος και συντήρηση για όλο το σπίτι.</p></div>
+      <table class="price-table">
+        <thead><tr><th scope="col">Υπηρεσία</th><th scope="col">Τι περιλαμβάνει</th><th scope="col">Τιμή</th></tr></thead>
+        <tbody>
+            <tr><td class="service">Συντήρηση κατοικίας</td><td class="includes">Συνολικός έλεγχος κουφωμάτων, σιτών και ρολών στο σπίτι.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Έλεγχος κουφωμάτων, σιτών &amp; ρολών</td><td class="includes">Έλεγχος της κατάστασης και ενημέρωση για ό,τι χρειάζεται επισκευή ή ρύθμιση.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+            <tr><td class="service">Εργασίες κατόπιν αυτοψίας</td><td class="includes">Ειδικές περιπτώσεις που χρειάζονται έλεγχο στον χώρο πριν δοθεί τελική τιμή.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
+        </tbody>
+      </table>
+    </article>
+    <div class="price-note"><b>Σημείωση:</b> Οι παραπάνω είναι οι επίσημες σταθερές τιμές της εταιρείας. Όπου αναφέρεται «+ΦΠΑ», ο ΦΠΑ προστίθεται στην τιμή. Για ειδικές περιπτώσεις, η αυτοψία και η τελική τιμή καθορίζονται κατόπιν συνεννόησης.</div>
+  </div></section>
+  <section class="cta-banner"><div class="wrap cta-in"><div><h2>Ζήτα προσφορά</h2><p>Αυτοψία και τιμή κατόπιν συνεννόησης.</p></div><div class="actions"><a class="btn btn-viber" href="viber://chat?number=%2B306948307475&draft=%CE%93%CE%B5%CE%B9%CE%B1%20%CF%83%CE%B1%CF%82%2C%20%CE%B5%CE%BD%CE%B4%CE%B9%CE%B1%CF%86%CE%AD%CF%81%CE%BF%CE%BC%CE%B1%CE%B9%20%CE%B3%CE%B9%CE%B1%20%CF%80%CF%81%CE%BF%CF%83%CF%86%CE%BF%CF%81%CE%AC%20%CE%B1%CF%80%CF%8C%20%CE%A4%CF%83%CF%8E%CE%BD%CE%B7%CF%82%20%CE%9A%CE%BF%CF%85%CF%86%CF%8E%CE%BC%CE%B1%CF%84%CE%B1.&text=%CE%93%CE%B5%CE%B9%CE%B1%20%CF%83%CE%B1%CF%82%2C%20%CE%B5%CE%BD%CE%B4%CE%B9%CE%B1%CF%86%CE%AD%CF%81%CE%BF%CE%BC%CE%B1%CE%B9%20%CE%B3%CE%B9%CE%B1%20%CF%80%CF%81%CE%BF%CF%83%CF%86%CE%BF%CF%81%CE%AC%20%CE%B1%CF%80%CF%8C%20%CE%A4%CF%83%CF%8E%CE%BD%CE%B7%CF%82%20%CE%9A%CE%BF%CF%85%CF%86%CF%8E%CE%BC%CE%B1%CF%84%CE%B1.">Viber μήνυμα</a></div></div></section>
+</div>
+
 <!-- ================= ΕΠΙΚΟΙΝΩΝΙΑ ================= -->
 <div class="panel" id="panel-epikoinonia">
   <div class="page-head"><div class="wrap">
@@ -707,6 +857,7 @@ section.block{padding:56px 0}
         <li><button type="button" data-goto="sites">Σίτες</button></li>
         <li><button type="button" data-goto="rola">Ρολά</button></li>
         <li><button type="button" data-goto="episkeves">Επισκευές</button></li>
+        <li><button type="button" data-goto="timokatalogos">Τιμοκατάλογος</button></li>
         <li><button type="button" data-goto="epikoinonia">Επικοινωνία</button></li>
       </ul>
     </div>
@@ -736,8 +887,8 @@ section.block{padding:56px 0}
 
 <script>
 (function(){
-  var tabs=['arxiki','koufomata','sites','rola','episkeves','epikoinonia'];
-  var titles={arxiki:'Τσώνης Κουφώματα | Κουφώματα, Σίτες, Ρολά & Επισκευές — Θεσσαλονίκη',koufomata:'Κουφώματα Αλουμινίου & PVC στη Θεσσαλονίκη | Τσώνης Κουφώματα',sites:'Σίτες & Σίτες Πλισέ στη Θεσσαλονίκη | Τσώνης Κουφώματα',rola:'Ρολά & Παντζούρια — Επισκευές στη Θεσσαλονίκη | Τσώνης Κουφώματα',episkeves:'Επισκευές Κουφωμάτων στη Θεσσαλονίκη | Τσώνης Κουφώματα',epikoinonia:'Επικοινωνία | Τσώνης Κουφώματα — Θεσσαλονίκη'};
+  var tabs=['arxiki','koufomata','sites','rola','episkeves','timokatalogos','epikoinonia'];
+  var titles={arxiki:'Τσώνης Κουφώματα | Κουφώματα, Σίτες, Ρολά & Επισκευές — Θεσσαλονίκη',koufomata:'Κουφώματα Αλουμινίου & PVC στη Θεσσαλονίκη | Τσώνης Κουφώματα',sites:'Σίτες & Σίτες Πλισέ στη Θεσσαλονίκη | Τσώνης Κουφώματα',rola:'Ρολά & Παντζούρια — Επισκευές στη Θεσσαλονίκη | Τσώνης Κουφώματα',episkeves:'Επισκευές Κουφωμάτων στη Θεσσαλονίκη | Τσώνης Κουφώματα',timokatalogos:'Τιμοκατάλογος | Τσώνης Κουφώματα — Θεσσαλονίκη',epikoinonia:'Επικοινωνία | Τσώνης Κουφώματα — Θεσσαλονίκη'};
   var nav=document.getElementById('mainNav'), burger=document.getElementById('burger');
 
   function showTab(id, push){
@@ -761,6 +912,12 @@ section.block{padding:56px 0}
     el.addEventListener('click',function(e){
       e.preventDefault();
       showTab(el.getAttribute('data-goto'));
+    });
+  });
+  document.querySelectorAll('[data-price-jump]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var target=document.getElementById(el.getAttribute('data-price-jump'));
+      if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
     });
   });
   burger.addEventListener('click',function(){
