@@ -265,6 +265,20 @@ section.block{padding:56px 0}
 .price-table .price.tbd{font-weight:700;color:var(--muted);white-space:normal;font-size:15.5px}
 .price-note{background:#fdf3e9;border:1px solid #f3ddc4;border-radius:6px;padding:22px 26px;color:#6d4a22;font-size:16.5px;margin:6px 0 0}
 .price-note b{color:#8a5410}
+[hidden]{display:none!important}
+.price-lock-wrap{padding:64px 0 76px}
+.price-lock{max-width:440px;margin:0 auto;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;box-shadow:var(--shadow);padding:42px 38px 38px;text-align:center}
+.price-lock .lock-badge{width:66px;height:66px;margin:0 auto 20px;border-radius:50%;background:#eaf0f5;color:var(--navy);display:grid;place-items:center}
+.price-lock .lock-badge svg{width:31px;height:31px}
+.price-lock h2{font-size:30px;font-weight:900}
+.price-lock h2::after{content:"";display:block;width:46px;height:4px;background:var(--accent);border-radius:2px;margin:15px auto 0}
+.price-lock p{color:var(--muted);margin:16px 0 0;font-size:16.5px}
+.price-lock label{display:block;text-align:left;font-weight:900;color:var(--navy-dark);font-size:15.5px;margin:28px 0 8px}
+.price-lock input{width:100%;min-height:56px;padding:12px 16px;font:inherit;font-size:19px;font-weight:700;letter-spacing:.25em;text-align:center;color:var(--ink);background:var(--white);border:1.5px solid var(--line);border-radius:5px}
+.price-lock input:focus{outline:3px solid rgba(230,126,34,.35);border-color:var(--accent)}
+.price-lock .price-lock-error{background:#fdecea;border:1px solid #f3c6c0;color:#9c241b;border-radius:5px;padding:12px 16px;margin:16px 0 0;font-weight:700;font-size:16px}
+.price-lock .btn{width:100%;min-height:56px;margin-top:20px;font-size:17px}
+@media (max-width:560px){.price-lock-wrap{padding:44px 0 56px}.price-lock{padding:34px 22px 30px}}
 @media (max-width:700px){
   .price-cat-head{padding:21px 20px}
   .price-table thead{display:none}
@@ -685,113 +699,21 @@ section.block{padding:56px 0}
 
 <!-- ================= ΤΙΜΟΚΑΤΑΛΟΓΟΣ ================= -->
 <div class="panel" id="panel-timokatalogos">
-  <div class="page-head"><div class="wrap">
-    <div class="breadcrumb"><button type="button" data-goto="arxiki">Αρχική</button> / Τιμοκατάλογος</div>
-    <h2>Τιμοκατάλογος</h2>
-    <p>Ο επίσημος τιμοκατάλογος της εταιρείας για σίτες, επισκευές, ρολά και κουφώματα. Όπου δεν αναφέρεται σταθερή τιμή, η τιμή δίνεται κατόπιν αυτοψίας / συνεννόησης.</p>
-  </div></div>
-  <section class="block"><div class="wrap">
-    <nav class="price-jump" aria-label="Κατηγορίες τιμοκαταλόγου">
-      <button type="button" data-price-jump="price-sites">Σίτες</button>
-      <button type="button" data-price-jump="price-syromena">Συρόμενα</button>
-      <button type="button" data-price-jump="price-anoigomena">Ανοιγόμενα</button>
-      <button type="button" data-price-jump="price-rola">Ρολά &amp; παντζούρια</button>
-      <button type="button" data-price-jump="price-koufomata">Κουφώματα</button>
-      <button type="button" data-price-jump="price-prosthetes">Πρόσθετες εργασίες</button>
-    </nav>
-    <article class="price-cat" id="price-sites">
-      <div class="price-cat-head"><h3>Σίτες</h3><p>Νέες σίτες, αλλαγή πανιού και επισκευές για παράθυρα και πόρτες.</p></div>
-      <table class="price-table">
-        <thead><tr><th scope="col">Υπηρεσία</th><th scope="col">Τι περιλαμβάνει</th><th scope="col">Τιμή</th></tr></thead>
-        <tbody>
-            <tr><td class="service">Σίτα πλισέ οριζόντια</td><td class="includes">Πλισέ σίτα με οριζόντια κίνηση, με μέτρηση και τοποθέτηση στο άνοιγμα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Σίτα πλισέ κάθετη</td><td class="includes">Πλισέ σίτα με κάθετη κίνηση, με μέτρηση και τοποθέτηση στο άνοιγμα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Σίτα πλισέ πόρτας</td><td class="includes">Πλισέ σίτα για μπαλκονόπορτα, που μαζεύει στο πλάι και αφήνει το άνοιγμα ελεύθερο.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Σίτα σταθερή</td><td class="includes">Σταθερή σίτα παραθύρου με πλαίσιο, μόνιμα τοποθετημένη στο άνοιγμα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Σίτα συρόμενη</td><td class="includes">Συρόμενη σίτα σε οδηγό, δίπλα στο συρόμενο κούφωμα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Σίτα ανοιγόμενη πόρτας</td><td class="includes">Ανοιγόμενη σίτα πόρτας με μεντεσέδες και πλαίσιο, για καθημερινή χρήση.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Σίτα ρολό παραθύρου</td><td class="includes">Σίτα ρολό που τυλίγεται στο πάνω κουτί και κατεβαίνει όταν τη χρειάζεσαι.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Σίτα ρολό πόρτας</td><td class="includes">Σίτα ρολό για πόρτα, με μέτρηση και τοποθέτηση στο άνοιγμα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Αλλαγή πανιού σίτας</td><td class="includes">Αντικατάσταση σχισμένου ή φθαρμένου πανιού σε υπάρχουσα σίτα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Αλλαγή κορδονιού σίτας</td><td class="includes">Αλλαγή κορδονιού και ρύθμιση, ώστε η σίτα να ανοίγει και να κλείνει ομαλά.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Επισκευή σίτας</td><td class="includes">Έλεγχος και επισκευή σίτας που δεν ανοίγει ή δεν κλείνει σωστά.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-        </tbody>
-      </table>
-    </article>
-    <article class="price-cat" id="price-syromena">
-      <div class="price-cat-head"><h3>Επισκευή &amp; ρύθμιση συρόμενων</h3><p>Ράουλα, κλειδαριές και ρύθμιση για συρόμενα φύλλα που δεν κυλούν σωστά.</p></div>
-      <table class="price-table">
-        <thead><tr><th scope="col">Υπηρεσία</th><th scope="col">Τι περιλαμβάνει</th><th scope="col">Τιμή</th></tr></thead>
-        <tbody>
-            <tr><td class="service">Αλλαγή διπλών ράουλων σειρά 700</td><td class="includes">Αλλαγή διπλών ράουλων στο συρόμενο φύλλο και ρύθμιση της κύλισης.</td><td class="price">50€ <small>+ΦΠΑ / φύλλο</small></td></tr>
-            <tr><td class="service">Αλλαγή μονών ράουλων</td><td class="includes">Αλλαγή μονών ράουλων στο συρόμενο φύλλο και ρύθμιση της κύλισης.</td><td class="price">35€ <small>+ΦΠΑ / φύλλο</small></td></tr>
-            <tr><td class="service">Τοποθέτηση inox σε συρόμενο φύλλο</td><td class="includes">Τοποθέτηση inox σε συρόμενο φύλλο, ανά τεμάχιο.</td><td class="price">30€ <small>ανά τεμάχιο</small></td></tr>
-            <tr><td class="service">Αλλαγή κλειδαριάς συρόμενου</td><td class="includes">Αλλαγή κλειδαριάς σε συρόμενο κούφωμα.</td><td class="price">30€ <small>+ΦΠΑ</small></td></tr>
-            <tr><td class="service">Αλλαγή κλικ-κλοκ (χερούλι)</td><td class="includes">Αλλαγή μηχανισμού κλικ-κλοκ / χερουλιού συρόμενου.</td><td class="price">40€ <small>+ΦΠΑ</small></td></tr>
-            <tr><td class="service">Ρύθμιση συρόμενου φύλλου</td><td class="includes">Ρύθμιση του φύλλου για ομαλή κύλιση και σωστό κλείσιμο.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-        </tbody>
-      </table>
-    </article>
-    <article class="price-cat" id="price-anoigomena">
-      <div class="price-cat-head"><h3>Επισκευή &amp; ρύθμιση ανοιγόμενων</h3><p>Ρύθμιση φύλλων, μηχανισμοί και στεγανοποίηση σε ανοιγόμενα κουφώματα.</p></div>
-      <table class="price-table">
-        <thead><tr><th scope="col">Υπηρεσία</th><th scope="col">Τι περιλαμβάνει</th><th scope="col">Τιμή</th></tr></thead>
-        <tbody>
-            <tr><td class="service">Ρύθμιση ανοιγόμενων</td><td class="includes">Ρύθμιση του φύλλου και του μηχανισμού, ώστε να κλείνει σωστά.</td><td class="price">από 20€</td></tr>
-            <tr><td class="service">Αλλαγή βουρτσάκια σε παλιά παράθυρα — εξωτερικά</td><td class="includes">Αλλαγή βουρτσάκια περιμετρικά σε παλιό παράθυρο, εξωτερικά.</td><td class="price">50€ <small>+ΦΠΑ / κούφωμα</small></td></tr>
-            <tr><td class="service">Αλλαγή βουρτσάκια σε επάλληλα</td><td class="includes">Αλλαγή βουρτσάκια περιμετρικά σε επάλληλο κούφωμα.</td><td class="price">60€ <small>+ΦΠΑ</small></td></tr>
-            <tr><td class="service">Αλλαγή μηχανισμού ανάκλισης</td><td class="includes">Αλλαγή μηχανισμού ανάκλισης σε παράθυρο ή μπαλκονόπορτα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Αλλαγή κλειδαριάς ανοιγόμενου</td><td class="includes">Αλλαγή κλειδαριάς σε ανοιγόμενο κούφωμα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Αλλαγή λαβής</td><td class="includes">Αλλαγή λαβής σε παράθυρο ή μπαλκονόπορτα.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Αλλαγή μεντεσέδων</td><td class="includes">Αλλαγή μεντεσέδων και ρύθμιση του φύλλου.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Αλλαγή λάστιχων στεγανοποίησης</td><td class="includes">Αλλαγή φθαρμένων λάστιχων για καλύτερη στεγανοποίηση.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-        </tbody>
-      </table>
-    </article>
-    <article class="price-cat" id="price-rola">
-      <div class="price-cat-head"><h3>Ρολά &amp; παντζούρια</h3><p>Ιμάντες, ψάθες και επισκευές ρολών και παντζουριών.</p></div>
-      <table class="price-table">
-        <thead><tr><th scope="col">Υπηρεσία</th><th scope="col">Τι περιλαμβάνει</th><th scope="col">Τιμή</th></tr></thead>
-        <tbody>
-            <tr><td class="service">Αλλαγή ιμάντα</td><td class="includes">Αλλαγή ιμάντα παντζουριού.</td><td class="price">30€</td></tr>
-            <tr><td class="service">Σκισμένο σχοινί / επισκευή παντζουριού</td><td class="includes">Επισκευή παντζουριού με σκισμένο σχοινί.</td><td class="price">από 30€</td></tr>
-            <tr><td class="service">Αλλαγή ψάθας αλουμινίου</td><td class="includes">Αλλαγή ψάθας αλουμινίου σε ρολό / παντζούρι.</td><td class="price">190€ <small>+ΦΠΑ</small></td></tr>
-            <tr><td class="service">Αλλαγή πλαστικής ψάθας</td><td class="includes">Αλλαγή πλαστικής ψάθας σε ρολό / παντζούρι.</td><td class="price">150€ <small>+ΦΠΑ</small></td></tr>
-            <tr><td class="service">Επιδιόρθωση ρολού</td><td class="includes">Διάγνωση και επισκευή ρολού που δεν ανεβαίνει ή δεν κατεβαίνει σωστά.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Τοποθέτηση μοτέρ ρολού</td><td class="includes">Τοποθέτηση μοτέρ σε υπάρχον ρολό, για λειτουργία με διακόπτη ή τηλεχειριστήριο.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Συντήρηση παντζουριών</td><td class="includes">Έλεγχος και ρύθμιση παντζουριών.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-        </tbody>
-      </table>
-    </article>
-    <article class="price-cat" id="price-koufomata">
-      <div class="price-cat-head"><h3>Κουφώματα αλουμινίου &amp; PVC</h3><p>Τοποθέτηση και αλλαγή κουφωμάτων, με μέτρηση στον χώρο σου.</p></div>
-      <table class="price-table">
-        <thead><tr><th scope="col">Υπηρεσία</th><th scope="col">Τι περιλαμβάνει</th><th scope="col">Τιμή</th></tr></thead>
-        <tbody>
-            <tr><td class="service">Μονόφυλλο ανοιγόμενο κούφωμα</td><td class="includes">Μέτρηση, κατασκευή και τοποθέτηση μονόφυλλου ανοιγόμενου κουφώματος.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Δίφυλλο ανοιγόμενο κούφωμα</td><td class="includes">Μέτρηση, κατασκευή και τοποθέτηση δίφυλλου ανοιγόμενου κουφώματος.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Συρόμενο κούφωμα</td><td class="includes">Μέτρηση, κατασκευή και τοποθέτηση συρόμενου κουφώματος.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Ανοιγόμενο – ανακλινόμενο κούφωμα</td><td class="includes">Μέτρηση, κατασκευή και τοποθέτηση κουφώματος με ανάκλιση για ασφαλή αερισμό.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Μπαλκονόπορτα</td><td class="includes">Μέτρηση, κατασκευή και τοποθέτηση μπαλκονόπορτας αλουμινίου ή PVC.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Σταθερό κούφωμα</td><td class="includes">Μέτρηση, κατασκευή και τοποθέτηση σταθερού κουφώματος.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Αλλαγή παλιών κουφωμάτων</td><td class="includes">Αντικατάσταση φθαρμένων κουφωμάτων με νέα αλουμινίου ή PVC.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-        </tbody>
-      </table>
-    </article>
-    <article class="price-cat" id="price-prosthetes">
-      <div class="price-cat-head"><h3>Πρόσθετες εργασίες</h3><p>Έλεγχος και συντήρηση για όλο το σπίτι.</p></div>
-      <table class="price-table">
-        <thead><tr><th scope="col">Υπηρεσία</th><th scope="col">Τι περιλαμβάνει</th><th scope="col">Τιμή</th></tr></thead>
-        <tbody>
-            <tr><td class="service">Συντήρηση κατοικίας</td><td class="includes">Συνολικός έλεγχος κουφωμάτων, σιτών και ρολών στο σπίτι.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Έλεγχος κουφωμάτων, σιτών &amp; ρολών</td><td class="includes">Έλεγχος της κατάστασης και ενημέρωση για ό,τι χρειάζεται επισκευή ή ρύθμιση.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-            <tr><td class="service">Εργασίες κατόπιν αυτοψίας</td><td class="includes">Ειδικές περιπτώσεις που χρειάζονται έλεγχο στον χώρο πριν δοθεί τελική τιμή.</td><td class="price tbd">Κατόπιν αυτοψίας / συνεννόησης</td></tr>
-        </tbody>
-      </table>
-    </article>
-    <div class="price-note"><b>Σημείωση:</b> Οι παραπάνω είναι οι επίσημες σταθερές τιμές της εταιρείας. Όπου αναφέρεται «+ΦΠΑ», ο ΦΠΑ προστίθεται στην τιμή. Για ειδικές περιπτώσεις, η αυτοψία και η τελική τιμή καθορίζονται κατόπιν συνεννόησης.</div>
-  </div></section>
-  <section class="cta-banner"><div class="wrap cta-in"><div><h2>Ζήτα προσφορά</h2><p>Αυτοψία και τιμή κατόπιν συνεννόησης.</p></div><div class="actions"><a class="btn btn-viber" href="viber://chat?number=%2B306948307475&draft=%CE%93%CE%B5%CE%B9%CE%B1%20%CF%83%CE%B1%CF%82%2C%20%CE%B5%CE%BD%CE%B4%CE%B9%CE%B1%CF%86%CE%AD%CF%81%CE%BF%CE%BC%CE%B1%CE%B9%20%CE%B3%CE%B9%CE%B1%20%CF%80%CF%81%CE%BF%CF%83%CF%86%CE%BF%CF%81%CE%AC%20%CE%B1%CF%80%CF%8C%20%CE%A4%CF%83%CF%8E%CE%BD%CE%B7%CF%82%20%CE%9A%CE%BF%CF%85%CF%86%CF%8E%CE%BC%CE%B1%CF%84%CE%B1.&text=%CE%93%CE%B5%CE%B9%CE%B1%20%CF%83%CE%B1%CF%82%2C%20%CE%B5%CE%BD%CE%B4%CE%B9%CE%B1%CF%86%CE%AD%CF%81%CE%BF%CE%BC%CE%B1%CE%B9%20%CE%B3%CE%B9%CE%B1%20%CF%80%CF%81%CE%BF%CF%83%CF%86%CE%BF%CF%81%CE%AC%20%CE%B1%CF%80%CF%8C%20%CE%A4%CF%83%CF%8E%CE%BD%CE%B7%CF%82%20%CE%9A%CE%BF%CF%85%CF%86%CF%8E%CE%BC%CE%B1%CF%84%CE%B1.">Viber μήνυμα</a></div></div></section>
+  <section class="price-lock-wrap" id="priceLock">
+    <div class="wrap">
+      <form class="price-lock" id="priceLockForm" novalidate>
+        <div class="lock-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+        <h2>Τιμοκατάλογος</h2>
+        <p>Ο τιμοκατάλογος είναι προσωρινά κλειδωμένος. Βάλε τον κωδικό πρόσβασης για να τον δεις.</p>
+        <label for="priceCode">Κωδικός πρόσβασης</label>
+        <input id="priceCode" name="priceCode" type="password" inputmode="numeric" autocomplete="current-password" aria-describedby="priceLockError" required>
+        <p class="price-lock-error" id="priceLockError" role="alert" hidden>Λάθος κωδικός</p>
+        <button class="btn btn-accent" type="submit">Είσοδος</button>
+      </form>
+    </div>
+  </section>
+  <div id="priceContent" hidden>
+  </div>
 </div>
 
 <!-- ================= ΕΠΙΚΟΙΝΩΝΙΑ ================= -->
@@ -890,7 +812,57 @@ section.block{padding:56px 0}
   var tabs=['arxiki','koufomata','sites','rola','episkeves','timokatalogos','epikoinonia'];
   var titles={arxiki:'Τσώνης Κουφώματα | Κουφώματα, Σίτες, Ρολά & Επισκευές — Θεσσαλονίκη',koufomata:'Κουφώματα Αλουμινίου & PVC στη Θεσσαλονίκη | Τσώνης Κουφώματα',sites:'Σίτες & Σίτες Πλισέ στη Θεσσαλονίκη | Τσώνης Κουφώματα',rola:'Ρολά & Παντζούρια — Επισκευές στη Θεσσαλονίκη | Τσώνης Κουφώματα',episkeves:'Επισκευές Κουφωμάτων στη Θεσσαλονίκη | Τσώνης Κουφώματα',timokatalogos:'Τιμοκατάλογος | Τσώνης Κουφώματα — Θεσσαλονίκη',epikoinonia:'Επικοινωνία | Τσώνης Κουφώματα — Θεσσαλονίκη'};
   var nav=document.getElementById('mainNav'), burger=document.getElementById('burger');
-
+  var PRICE_KEY='tsonis-timokatalogos-code';
+  var PRICE_DATA={"salt":"0TxySC/rmBLJtfrfaSsneg==","iv":"ITMrhNXQvP4wc2AP","data":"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"};
+  var priceLock=document.getElementById('priceLock'),
+      priceContent=document.getElementById('priceContent'),
+      priceLockForm=document.getElementById('priceLockForm'),
+      priceCodeInput=document.getElementById('priceCode'),
+      priceLockError=document.getElementById('priceLockError'),
+      priceSubmit=priceLockForm?priceLockForm.querySelector('button[type="submit"]'):null;
+  function b64ToBytes(b64){
+    var bin=atob(b64), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return bytes;
+  }
+  function decryptPrices(code){
+    if(!window.crypto||!crypto.subtle) return Promise.reject(new Error('unsupported'));
+    var enc=new TextEncoder();
+    return crypto.subtle.importKey('raw',enc.encode(code),'PBKDF2',false,['deriveKey']).then(function(base){
+      return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64ToBytes(PRICE_DATA.salt),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    }).then(function(key){
+      return crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBytes(PRICE_DATA.iv)},key,b64ToBytes(PRICE_DATA.data));
+    }).then(function(buf){ return new TextDecoder().decode(buf); });
+  }
+  function tryUnlock(code, silent){
+    if(priceSubmit) priceSubmit.disabled=true;
+    return decryptPrices(code).then(function(html){
+      try{ sessionStorage.setItem(PRICE_KEY,code); }catch(e){}
+      priceLockError.hidden=true;
+      priceCodeInput.value='';
+      priceContent.innerHTML=html;
+      priceLock.hidden=true;
+      priceContent.hidden=false;
+      if(!silent) window.scrollTo({top:0,behavior:'auto'});
+    }).catch(function(err){
+      try{ sessionStorage.removeItem(PRICE_KEY); }catch(e){}
+      if(!silent){
+        priceLockError.textContent=(err&&err.message==='unsupported')?'Ο browser δεν υποστηρίζει ασφαλή είσοδο':'Λάθος κωδικός';
+        priceLockError.hidden=false;
+        priceCodeInput.value='';
+        priceCodeInput.focus();
+      }
+    }).then(function(){ if(priceSubmit) priceSubmit.disabled=false; });
+  }
+  var savedCode=null;
+  try{ savedCode=sessionStorage.getItem(PRICE_KEY); }catch(e){}
+  if(savedCode) tryUnlock(savedCode,true);
+  if(priceLockForm){
+    priceLockForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      tryUnlock(priceCodeInput.value.trim(),false);
+    });
+  }
   function showTab(id, push){
     if(tabs.indexOf(id)===-1) id='arxiki';
     tabs.forEach(function(t){
@@ -908,17 +880,15 @@ section.block{padding:56px 0}
     window.scrollTo({top:0,behavior:'auto'});
   }
 
-  document.querySelectorAll('[data-goto]').forEach(function(el){
-    el.addEventListener('click',function(e){
-      e.preventDefault();
-      showTab(el.getAttribute('data-goto'));
-    });
-  });
-  document.querySelectorAll('[data-price-jump]').forEach(function(el){
-    el.addEventListener('click',function(){
-      var target=document.getElementById(el.getAttribute('data-price-jump'));
+  document.addEventListener('click',function(e){
+    if(!e.target.closest) return;
+    var gotoEl=e.target.closest('[data-goto]');
+    if(gotoEl){ e.preventDefault(); showTab(gotoEl.getAttribute('data-goto')); return; }
+    var jumpEl=e.target.closest('[data-price-jump]');
+    if(jumpEl){
+      var target=document.getElementById(jumpEl.getAttribute('data-price-jump'));
       if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
-    });
+    }
   });
   burger.addEventListener('click',function(){
     var open=nav.classList.toggle('open');
