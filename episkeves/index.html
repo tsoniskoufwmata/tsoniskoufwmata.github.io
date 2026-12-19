@@ -286,15 +286,38 @@ section.block{padding:56px 0}
 .price-lock input:focus{outline:3px solid rgba(230,126,34,.35);border-color:var(--accent)}
 .price-lock .price-lock-error{background:#fdecea;border:1px solid #f3c6c0;color:#9c241b;border-radius:5px;padding:12px 16px;margin:16px 0 0;font-weight:700;font-size:16px}
 .price-lock .btn{width:100%;min-height:56px;margin-top:20px;font-size:17px}
+.price-lock{position:relative;overflow:hidden;background-color:#07080c;background-image:radial-gradient(rgba(212,175,55,.35) 1px,transparent 1.7px),repeating-linear-gradient(45deg,rgba(212,175,55,.09) 0 1px,transparent 1px 16px);background-size:110px 110px,auto;border:1px solid #3a3f4a;border-top:1px solid #3a3f4a;border-radius:18px;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.price-lock .lock-badge{display:none}
+.otp-banner{display:block;max-width:340px;margin:2px auto 22px;padding:11px 10px;border:1.5px solid rgba(212,175,55,.75);border-radius:10px;box-shadow:0 0 14px rgba(212,175,55,.35),inset 0 0 12px rgba(212,175,55,.12);color:#cfd3d9;font-weight:900;letter-spacing:.22em;font-size:15px;text-align:center}
+.price-lock h2{color:#fff}
+.price-lock h2::after{background:#d4af37}
+.price-lock p{color:#9aa3af}
+.price-lock label{color:#e8eaee;text-align:center}
 .otp-row{display:flex;gap:10px;justify-content:center;margin:26px 0 6px}
-.otp-box{width:48px;height:58px;padding:0;font:inherit;font-size:25px;font-weight:900;text-align:center;color:var(--navy-dark);background:#fbfcfe;border:2px solid var(--line);border-radius:10px;caret-color:var(--accent);transition:border-color .15s ease,background .15s ease,box-shadow .15s ease,transform .15s ease}
-.otp-box:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(230,126,34,.22);transform:translateY(-2px)}
-.otp-box.filled{border-color:var(--navy);background:#eaf0f5}
+.otp-box{width:48px;height:58px;padding:0;font:inherit;font-size:25px;font-weight:900;text-align:center;color:#fff;background:#10131b;border:1.5px solid #3a3f4a;border-radius:12px;caret-color:#8b5cf6;transition:border-color .2s ease,box-shadow .2s ease}
+.otp-box:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.30),0 0 18px rgba(139,92,246,.5)}
+.otp-box.filled{border-color:#5b6472;animation:otpPop .18s ease}
+@keyframes otpPop{0%{transform:scale(1.18)}100%{transform:scale(1)}}
+.price-lock.animating .otp-box{transition:transform .55s cubic-bezier(.6,0,.3,1),opacity .5s ease}
 .price-lock.shake{animation:otpShake .45s ease}
 @keyframes otpShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
-.price-lock.success .otp-box{border-color:#2e9e5b;background:#e9f7ee;color:#22703f}
-.price-lock.success .lock-badge{background:#e9f7ee;color:#2e9e5b}
-.otp-hint{font-size:14.5px;color:var(--muted);margin-top:8px}
+.price-lock.errorflash .otp-box{border-color:#e5484d;box-shadow:0 0 14px rgba(229,72,77,.45)}
+.otp-hint{font-size:14.5px;color:#8b93a1;margin-top:10px}
+.lock-bottom{margin-top:18px;font-size:14.5px;color:#8b93a1}
+.lock-bottom b{color:#a78bfa;font-weight:800}
+.price-lock .btn{background:#8b5cf6;border-color:#8b5cf6}
+.price-lock.granted{border-color:rgba(46,204,113,.6)}
+.verify-view{margin:26px 0 8px;display:grid;place-items:center;gap:16px}
+.ring-wrap{position:relative;width:120px;height:120px}
+.ring-wrap svg{width:120px;height:120px;transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:#262b36;stroke-width:8}
+.ring-arc{fill:none;stroke:#8b5cf6;stroke-width:8;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7}
+.ring-pct{position:absolute;inset:0;display:grid;place-items:center;font-size:27px;font-weight:900;color:#a78bfa}
+.verify-check{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4be38a,#1fa855);box-shadow:0 0 34px rgba(46,204,113,.65);display:grid;place-items:center;animation:otpPop .35s ease}
+.verify-check svg{width:56px;height:56px;fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.verify-check path{stroke-dasharray:60;stroke-dashoffset:60;animation:drawCheck .45s .1s ease forwards}
+@keyframes drawCheck{to{stroke-dashoffset:0}}
+.verified-pill{background:#1fa855;color:#fff;font-weight:900;letter-spacing:.18em;font-size:12.5px;padding:7px 16px;border-radius:999px}
 @media (max-width:560px){.otp-row{gap:7px}.otp-box{width:42px;height:52px;font-size:22px}}
 @media (max-width:560px){.price-lock-wrap{padding:44px 0 56px}.price-lock{padding:34px 22px 30px}}
 @media (max-width:700px){
@@ -720,10 +743,11 @@ section.block{padding:56px 0}
   <section class="price-lock-wrap" id="priceLock">
     <div class="wrap">
       <form class="price-lock" id="priceLockForm" novalidate>
+        <div class="otp-banner">ΕΠΑΛΗΘΕΥΣΗ ΚΩΔΙΚΟΥ</div>
         <div class="lock-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg></div>
-        <h2>Τιμοκατάλογος</h2>
-        <p>Ο τιμοκατάλογος είναι προσωρινά κλειδωμένος. Βάλε τον κωδικό πρόσβασης για να τον δεις.</p>
-        <label>Κωδικός πρόσβασης</label>
+        <h2 id="lockTitle">Βάλε τον κωδικό</h2>
+        <p id="lockSub">Ο τιμοκατάλογος είναι προσωρινά κλειδωμένος. Γράψε τον κωδικό πρόσβασης για να τον δεις.</p>
+        <label id="lockLabel">Κωδικός πρόσβασης</label>
         <div class="otp-row" id="otpRow" role="group" aria-label="Κωδικός πρόσβασης 6 ψηφίων">
           <input class="otp-box" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Ψηφίο 1 κωδικού">
           <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Ψηφίο 2 κωδικού">
@@ -735,7 +759,18 @@ section.block{padding:56px 0}
         <p class="otp-hint">Γράψε τα 6 ψηφία του κωδικού, ένα σε κάθε κουτάκι.</p>
         <input id="priceCode" name="priceCode" type="hidden">
         <p class="price-lock-error" id="priceLockError" role="alert" hidden>Λάθος κωδικός</p>
-        <button class="btn btn-accent" type="submit">Είσοδος</button>
+        <button class="btn btn-accent" id="lockSubmit" type="submit">Είσοδος</button>
+        <div class="verify-view" id="verifyView" hidden>
+          <div class="ring-wrap" id="ringWrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52"/><circle class="ring-arc" id="ringArc" cx="60" cy="60" r="52"/></svg>
+            <span class="ring-pct" id="ringPct">0</span>
+          </div>
+          <div class="verify-check" id="verifyCheck" hidden>
+            <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M14 27l8 8 16-17"/></svg>
+          </div>
+          <div class="verified-pill" id="verifiedPill" hidden>ΕΠΑΛΗΘΕΥΘΗΚΕ</div>
+        </div>
+        <p class="lock-bottom" id="lockBottom">Δεν έχεις τον κωδικό; <b>Ρώτα μας στο Viber</b></p>
       </form>
     </div>
   </section>
@@ -861,6 +896,50 @@ section.block{padding:56px 0}
       return crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBytes(PRICE_DATA.iv)},key,b64ToBytes(PRICE_DATA.data));
     }).then(function(buf){ return new TextDecoder().decode(buf); });
   }
+  var lockTitle=document.getElementById('lockTitle');
+  var lockSub=document.getElementById('lockSub');
+  var verifyView=document.getElementById('verifyView');
+  var ringArc=document.getElementById('ringArc');
+  var ringPct=document.getElementById('ringPct');
+  var ringWrap=document.getElementById('ringWrap');
+  var verifyCheck=document.getElementById('verifyCheck');
+  var verifiedPill=document.getElementById('verifiedPill');
+  function playSuccessAnimation(done){
+    var boxes=document.querySelectorAll('.otp-box');
+    priceLockForm.classList.add('animating');
+    boxes.forEach(function(b){ b.disabled=true; });
+    boxes.forEach(function(b,i){ b.style.transform='translateX('+((2.5-i)*46)+'px) rotate(45deg)'; });
+    setTimeout(function(){
+      boxes.forEach(function(b,i){ b.style.transform='translate('+((i-2.5)*95)+'px,'+((i%2)?-34:34)+'px) rotate(130deg) scale(.55)'; b.style.opacity='0'; });
+    },620);
+    setTimeout(function(){
+      ['otpRow','lockLabel'].forEach(function(id){ var el=document.getElementById(id); if(el) el.hidden=true; });
+      var hint=document.querySelector('.otp-hint'); if(hint) hint.hidden=true;
+      var submit=document.getElementById('lockSubmit'); if(submit) submit.hidden=true;
+      verifyView.hidden=false;
+      if(lockTitle) lockTitle.textContent='Γίνεται έλεγχος...';
+      if(lockSub) lockSub.textContent='Ελέγχουμε τον κωδικό με ασφάλεια.';
+      var start=null;
+      function step(ts){
+        if(!start) start=ts;
+        var p=Math.min((ts-start)/2000,1);
+        var val=Math.round(p*100);
+        if(ringPct) ringPct.textContent=val;
+        if(ringArc) ringArc.style.strokeDashoffset=(326.7*(1-p)).toFixed(1);
+        if(p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    },1200);
+    setTimeout(function(){
+      if(ringWrap) ringWrap.hidden=true;
+      if(verifyCheck) verifyCheck.hidden=false;
+      if(verifiedPill) verifiedPill.hidden=false;
+      priceLockForm.classList.add('granted');
+      if(lockTitle) lockTitle.textContent='Ο κωδικός έγινε δεκτός';
+      if(lockSub) lockSub.textContent='Ανοίγει ο τιμοκατάλογος...';
+    },3450);
+    setTimeout(done,4550);
+  }
   function tryUnlock(code, silent){
     if(priceSubmit) priceSubmit.disabled=true;
     return decryptPrices(code).then(function(html){
@@ -870,14 +949,16 @@ section.block{padding:56px 0}
       priceContent.innerHTML=html;
       var revealPrices=function(){ priceLock.hidden=true; priceContent.hidden=false; if(!silent) window.scrollTo({top:0,behavior:'auto'}); };
       if(silent){ revealPrices(); }
-      else{ priceLockForm.classList.add('success'); setTimeout(revealPrices,750); }
+      else{ playSuccessAnimation(revealPrices); }
     }).catch(function(err){
       try{ sessionStorage.removeItem(PRICE_KEY); }catch(e){}
       if(!silent){
         priceLockError.textContent=(err&&err.message==='unsupported')?'Ο browser δεν υποστηρίζει ασφαλή είσοδο':'Λάθος κωδικός';
         priceLockError.hidden=false;
         priceCodeInput.value='';
-        document.querySelectorAll('.otp-box').forEach(function(b){ b.value=''; b.classList.remove('filled'); });
+        document.querySelectorAll('.otp-box').forEach(function(b){ b.value=''; b.classList.remove('filled'); b.style.transform=''; b.style.opacity=''; });
+        priceLockForm.classList.add('errorflash');
+        setTimeout(function(){ priceLockForm.classList.remove('errorflash'); },1000);
         priceLockForm.classList.remove('shake'); void priceLockForm.offsetWidth; priceLockForm.classList.add('shake');
         var firstBox=document.querySelector('.otp-box'); if(firstBox) firstBox.focus();
       }
