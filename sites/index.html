@@ -294,9 +294,9 @@ section.block{padding:56px 0}
 .price-lock p{color:#9aa3af}
 .price-lock label{color:#e8eaee;text-align:center}
 .otp-row{display:flex;gap:10px;justify-content:center;margin:26px 0 6px}
-.otp-box{width:48px;height:58px;padding:0;font:inherit;font-size:25px;font-weight:900;text-align:center;color:#fff;background:#10131b;border:1.5px solid #3a3f4a;border-radius:12px;caret-color:#8b5cf6;transition:border-color .2s ease,box-shadow .2s ease}
-.otp-box:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.30),0 0 18px rgba(139,92,246,.5)}
-.otp-box.filled{border-color:#5b6472;animation:otpPop .18s ease}
+.price-lock .otp-box{width:48px;height:58px;min-height:58px;padding:0;font:inherit;font-size:25px;font-weight:900;letter-spacing:0;text-align:center;color:#fff;background:#10131b;border:1.5px solid #3a3f4a;border-radius:12px;caret-color:#8b5cf6;transition:border-color .2s ease,box-shadow .2s ease}
+.price-lock .otp-box:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.30),0 0 18px rgba(139,92,246,.5)}
+.price-lock .otp-box.filled{border-color:#5b6472;animation:otpPop .18s ease}
 @keyframes otpPop{0%{transform:scale(1.18)}100%{transform:scale(1)}}
 .price-lock.animating .otp-box{transition:transform .55s cubic-bezier(.6,0,.3,1),opacity .5s ease}
 .price-lock.shake{animation:otpShake .45s ease}
@@ -318,7 +318,7 @@ section.block{padding:56px 0}
 .verify-check path{stroke-dasharray:60;stroke-dashoffset:60;animation:drawCheck .45s .1s ease forwards}
 @keyframes drawCheck{to{stroke-dashoffset:0}}
 .verified-pill{background:#1fa855;color:#fff;font-weight:900;letter-spacing:.18em;font-size:12.5px;padding:7px 16px;border-radius:999px}
-@media (max-width:560px){.otp-row{gap:7px}.otp-box{width:42px;height:52px;font-size:22px}}
+@media (max-width:560px){.otp-row{gap:7px}.price-lock .otp-box{width:42px;height:52px;min-height:52px;font-size:22px}}
 @media (max-width:560px){.price-lock-wrap{padding:44px 0 56px}.price-lock{padding:34px 22px 30px}}
 @media (max-width:700px){
   .price-cat-head{padding:21px 20px}
